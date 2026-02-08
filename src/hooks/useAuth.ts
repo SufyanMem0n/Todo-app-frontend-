@@ -125,8 +125,8 @@ export function useAuth() {
     // Real API mode
     try {
       const { api, setToken } = await import('@/lib/api');
-      const { AuthResponse } = await import('@/types');
-      const response = await api.post<typeof AuthResponse>('/api/auth/login', data);
+      const typesModule = await import('@/types');
+      const response = await api.post<typesModule.AuthResponse>('/api/auth/login', data);
       const authResponse = response.data as any;
       setToken(authResponse.access_token);
       setState({
@@ -179,7 +179,8 @@ export function useAuth() {
     // Real API mode
     try {
       const { api, setToken } = await import('@/lib/api');
-      const response = await api.post('/api/auth/register', data);
+      const typesModule = await import('@/types');
+      const response = await api.post<typesModule.AuthResponse>('/api/auth/register', data);
       const authResponse = response.data as any;
       setToken(authResponse.access_token);
       setState({
