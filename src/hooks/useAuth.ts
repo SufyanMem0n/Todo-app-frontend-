@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
-import { User, LoginRequest, RegisterRequest } from '@/types';
+import { User, LoginRequest, RegisterRequest, AuthResponse } from '@/types';
 
 // Demo mode flag - set to false when backend is ready
 const DEMO_MODE = false;
@@ -125,8 +125,7 @@ export function useAuth() {
     // Real API mode
     try {
       const { api, setToken } = await import('@/lib/api');
-      const typesModule = await import('@/types');
-      const response = await api.post<typesModule.AuthResponse>('/api/auth/login', data);
+      const response = await api.post<AuthResponse>('/api/auth/login', data);
       const authResponse = response.data as any;
       setToken(authResponse.access_token);
       setState({
@@ -179,8 +178,7 @@ export function useAuth() {
     // Real API mode
     try {
       const { api, setToken } = await import('@/lib/api');
-      const typesModule = await import('@/types');
-      const response = await api.post<typesModule.AuthResponse>('/api/auth/register', data);
+      const response = await api.post<AuthResponse>('/api/auth/register', data);
       const authResponse = response.data as any;
       setToken(authResponse.access_token);
       setState({
